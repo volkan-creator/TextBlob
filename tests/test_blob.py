@@ -129,6 +129,18 @@ class WordListTest(TestCase):
         wl.append(("a", "tuple"))
         assert isinstance(wl[2], tuple)
 
+    def test_in_place_addition(self):
+        words = tb.WordList(["cats"])
+        original = words
+        words += (word for word in ["dogs", "mice"])
+        assert words is original
+        assert words.singularize() == ["cat", "dog", "mouse"]
+
+    def test_in_place_addition_to_self(self):
+        words = tb.WordList(["cats", "dogs"])
+        words += words
+        assert words == ["cats", "dogs", "cats", "dogs"]
+
     def test_extend(self):
         wl = tb.WordList(["cats", "dogs"])
         wl.extend(["buffalo", 4])

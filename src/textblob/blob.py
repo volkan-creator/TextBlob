@@ -253,10 +253,16 @@ class WordList(list):
         else:
             super().append(obj)
 
+    def __iadd__(self, iterable):
+        self.extend(iterable)
+        return self
+
     def extend(self, iterable):
         """Extend WordList by appending elements from ``iterable``. If an element
         is a string, appends a :class:`Word <Word>` object.
         """
+        if iterable is self:
+            return super().extend(iterable)
         for e in iterable:
             self.append(e)
 
